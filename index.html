@@ -43,12 +43,33 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var
 .js .rl.in::after{transform:scaleX(1)}
 .js .rl>*{opacity:0;transition:opacity 1s .2s var(--ease)}.js .rl.in>*{opacity:1}
 #pg{position:fixed;top:0;left:0;height:1px;width:100%;background:var(--ink);opacity:.5;transform-origin:left;transform:scaleX(0);z-index:25;pointer-events:none}
-.go{position:relative}.go::after{content:"";position:absolute;left:0;bottom:8px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}.go:hover::after{transform:scaleX(1)}
+.go{position:relative}.go.pk{margin-left:24px}@media(max-width:520px){.go.pk{margin-left:0;display:flex}}.go::after{content:"";position:absolute;left:0;bottom:8px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}.go:hover::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1}}
+</style>
+<style>
+.nx{display:inline-block;margin-top:18px;color:rgba(255,255,255,.85);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;animation:rise 1.6s .45s var(--ease) both}
+.nx b{color:var(--acc);font-weight:400}
+.nx:hover{color:var(--acc)}
+.fb{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:18;display:none;align-items:center;min-height:36px;padding:0 14px;font-size:10px!important;background:var(--acc);color:#0b0c0e;text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .5s,transform .5s}
+.fb.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){.fb{display:inline-flex}}
+.ics{background:none;border:1px solid var(--line);color:var(--mute);min-height:36px;padding:0 12px;margin-top:10px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:color .3s,border-color .3s}
+.ics:hover{color:var(--acc);border-color:var(--acc)}
+.js h2.rv i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i)*40ms)}
+.js h2.rv{letter-spacing:.42em;transition:opacity 1.2s var(--ease),letter-spacing 1.6s var(--ease)}
+.js h2.rv.in{letter-spacing:.14em}.js h2.rv.in i{opacity:1;transform:none}
+.gs button{position:relative;overflow:hidden}
+.gs img.c{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease);pointer-events:none}
+.gs button.col img.c{opacity:1}
+@media(hover:hover){.gs button:hover img.c{opacity:1}}
+#cur{position:fixed;left:0;top:0;z-index:50;width:14px;height:14px;margin:-7px 0 0 -7px;border:1px solid var(--acc);border-radius:50%;pointer-events:none;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s}
+#cur.on{opacity:1}#cur.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:rgba(143,182,224,.12)}
+html.cur,html.cur a,html.cur button,html.cur summary{cursor:none}
+@media (prefers-reduced-motion:reduce){.js h2.rv,.js h2.rv i{letter-spacing:.14em;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="pg"></div><div id="blk"></div>
+<div id="pg"></div><div id="cur" aria-hidden="true"></div><a class="fb" id="fb" href="#contact">Booking</a><div id="blk"></div>
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px max(6vw,20px);padding-top:max(18px,env(safe-area-inset-top,0px));transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
@@ -94,7 +115,10 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <img src="studio2.jpg" alt="Niccolò Monté Rizzi in studio con tromba e cuffie" class="bw" id="hi">
 <div class="dk" id="dk"></div>
 <div class="ht" id="ht">
+<div>
 <h1><small lang="it">Tromba · Composizione</small><small lang="en">Trumpet · Composition</small>Niccolò Monté Rizzi</h1>
+<a class="nx" id="nx" href="#live" hidden></a>
+</div>
 <a class="tk" id="tick" href="#live"><span class="lab">News</span><span id="tk"></span></a>
 </div>
 </header>
@@ -225,6 +249,8 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <ul class="lu"><li>Niccolò Monté Rizzi<span>Trumpet and composition</span></li><li>Ariel Tricomi<span>Piano and composition</span></li><li>Matisse Berg<span>Double bass</span></li><li>Gabriele Peretti<span>Drums</span></li></ul>
 </div>
 <a class="go" href="https://www.youtube.com/live/xRtoOxgsGAw" target="_blank" rel="noopener"><span lang="it">Live al Bimhuis, Keep an Eye 2026 →</span><span lang="en">Live at Bimhuis, Keep an Eye 2026 →</span></a>
+
+<a class="go pk" href="presskit/Argena-Press-kit-EN.pdf" download lang="en">Press kit (PDF) ↓</a><a class="go pk" href="presskit/Argena-Press-kit-IT.pdf" download lang="it">Press kit (PDF) ↓</a>
 </div></div></div>
 </li>
 
@@ -247,6 +273,8 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <ul class="lu"><li>Michelangelo Bellugi<span>Tenor saxophone</span></li><li>Niccolò Monté Rizzi<span>Trumpet</span></li><li>Matisse Berg<span>Double bass</span></li><li>Cesare Guerrini<span>Drums</span></li></ul>
 </div>
 <a class="go" href="https://www.youtube.com/playlist?list=PLHxLTQq7vXyE" target="_blank" rel="noopener"><span lang="it">Playlist su YouTube →</span><span lang="en">YouTube playlist →</span></a>
+
+<a class="go pk" href="presskit/Unheld-Press-kit-EN.pdf" download lang="en">Press kit (PDF) ↓</a><a class="go pk" href="presskit/Unheld-Press-kit-IT.pdf" download lang="it">Press kit (PDF) ↓</a>
 </div></div></div>
 </li>
 
@@ -267,6 +295,8 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <ul class="lu"><li>Oscar Martin Del Rio<span>Drums and composition</span></li><li>Niccolò Monté Rizzi<span>Trumpet</span></li><li>Angelo Rainone<span>Tenor saxophone</span></li><li>Ariel Tricomi<span>Piano</span></li><li>Francesco Maggi<span>Double bass</span></li></ul>
 </div>
 <a class="go" href="https://www.instagram.com/oscars_fables" target="_blank" rel="noopener">Instagram @oscars_fables →</a>
+
+<a class="go pk" href="presskit/Oscars-Fables-Press-kit-EN.pdf" download lang="en">Press kit (PDF) ↓</a><a class="go pk" href="presskit/Oscars-Fables-Press-kit-IT.pdf" download lang="it">Press kit (PDF) ↓</a>
 </div></div></div>
 </li>
 
@@ -287,6 +317,8 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <ul class="lu"><li>Gabriel Marciano<span>Alto saxophone</span></li><li>Niccolò Monté Rizzi<span>Trumpet</span></li><li>Federico Campanello<span>Double bass</span></li><li>Elisabetta Saviano<span>Drums</span></li></ul>
 </div>
 <a class="go" href="https://www.musicajazz.it/vincitore-conad-jazz-contest-2026" target="_blank" rel="noopener"><span lang="it">Leggi su Musica Jazz →</span><span lang="en">Read on Musica Jazz →</span></a>
+
+<a class="go pk" href="presskit/Federico-Campanello-Quartet-Press-kit-EN.pdf" download lang="en">Press kit (PDF) ↓</a><a class="go pk" href="presskit/Federico-Campanello-Quartet-Press-kit-IT.pdf" download lang="it">Press kit (PDF) ↓</a>
 </div></div></div>
 </li>
 
@@ -366,6 +398,7 @@ footer{padding:40px max(6vw,20px) max(40px,env(safe-area-inset-bottom,0px));disp
 <li><span class="lab">Booking · Email</span><a href="mailto:nmonterizzi@gmail.com">nmonterizzi@gmail.com</a><button data-c="nmonterizzi@gmail.com"><span lang="it">Copia</span><span lang="en">Copy</span></button></li>
 <li><span class="lab">Instagram</span><a href="https://www.instagram.com/niccolomonterizzi/" target="_blank" rel="noopener">@niccolomonterizzi</a><span></span></li>
 </ul>
+<p class="rv" style="margin:32px 0 0"><a class="go" href="presskit/Niccolo-Monte-Rizzi-Press-kit-EN.pdf" download lang="en">Press kit (PDF) ↓</a><a class="go" href="presskit/Niccolo-Monte-Rizzi-Press-kit-IT.pdf" download lang="it">Press kit (PDF) ↓</a></p>
 <form class="fm rv" id="fm" novalidate>
 <p class="lab" lang="it">Scrivimi</p><p class="lab" lang="en">Write to me</p>
 <label><span class="lab" lang="it">Nome</span><span class="lab" lang="en">Name</span><input id="fn" name="name" autocomplete="name" required></label>
@@ -407,7 +440,8 @@ const gal=[['studio2','In studio, in controluce con le cuffie'],['live2','Dal vi
 
 const MI={it:['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const t=new Date(),today=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-const row=([d,ti,w,v])=>{const [y,m,dd]=d.split('-').map(Number);const wt=w?T(w):'';return `<li><span class="d">${dd} ${esc(MI[L][m-1])}<small>${y}</small></span><span><span class="t">${esc(T(ti))}</span>${wt?`<span class="w">${esc(wt)}</span>`:''}</span><span class="v">${esc(v)}</span></li>`};
+const TIMES={'2026-12-19':'18:00','2027-01-23':'20:30'};
+const row=([d,ti,w,v],k,_,up)=>{const [y,m,dd]=d.split('-').map(Number);const wt=w?T(w):'';return `<li><span class="d">${dd} ${esc(MI[L][m-1])}<small>${y}</small></span><span><span class="t">${esc(T(ti))}</span>${wt?`<span class="w">${esc(wt)}</span>`:''}</span><span class="v">${esc(v)}${up?`<br><button class="ics" data-d="${esc(d)}">${L==='it'?'+ Calendario':'+ Calendar'}</button>`:''}</span></li>`};
 
 const anim='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=anim?new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}},{rootMargin:'0px 0px -6% 0px'}):null;
@@ -418,8 +452,9 @@ let ti=0;
 const render=()=>{
   document.documentElement.dataset.l=L;document.documentElement.lang=L;$('lg').textContent=L==='it'?'EN':'IT';
   const up=cc.filter(c=>c[0]>=today).sort((a,b)=>a[0]<b[0]?-1:1),pa=cc.filter(c=>c[0]<today);
-  $('up').innerHTML=up.map(row).join('');$('none').hidden=!!up.length;
-  $('pa').innerHTML=pa.map(row).join('');
+  $('up').innerHTML=up.map((c,k)=>row(c,k,0,1)).join('');
+  const nx=$('nx');if(up[0]){const [y,m,dd]=up[0][0].split('-').map(Number);nx.innerHTML=`<b>${L==='it'?'Prossimo':'Next'}</b> · ${dd} ${esc(MI[L][m-1])} · ${esc(up[0][3])}`;nx.hidden=false}else nx.hidden=true;$('none').hidden=!!up.length;
+  $('pa').innerHTML=pa.map((c,k)=>row(c,k,0,0)).join('');
   $('nw').innerHTML=nw.map(([y,x,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener"><span class="y">${esc(y)}</span><span>${esc(T(x))}</span><span class="ar">→</span></a></li>`).join('');
   $('tk').textContent=T(nw[ti][1]);
   rows();
@@ -449,7 +484,7 @@ for(const li of document.querySelectorAll('.pj')){
 pims[document.querySelector('.pj').dataset.img].classList.add('on');
 
 const gs=$('gs');
-gs.innerHTML=gal.map(([f,a],i)=>`<button data-i="${i}" aria-label="${esc(a)}"><img src="${f}.jpg" alt="${esc(a)}" loading="lazy" class="bw"></button>`).join('');
+gs.innerHTML=gal.map(([f,a],i)=>`<button data-i="${i}" aria-label="${esc(a)}"><img src="${f}.jpg" alt="${esc(a)}" loading="lazy" class="bw"><img src="${f}.jpg" alt="" loading="lazy" class="c"></button>`).join('');
 const step=d=>gs.scrollBy({left:d*gs.clientWidth*.7,behavior:'smooth'});
 $('gp').addEventListener('click',()=>step(-1));$('gx').addEventListener('click',()=>step(1));
 const lb=$('lb');let li=0,last=null;
@@ -486,6 +521,25 @@ const fx=()=>{tk2=false;const y=scrollY,h=innerHeight;
   if(anim&&y<h*1.2){hi.style.transform=`translateY(${y*.25}px) scale(${base+y/h*.06})`;ht.style.opacity=String(Math.max(0,1-y/(h*.55)))}
   const m=document.documentElement.scrollHeight-h;pg.style.transform=`scaleX(${m>0?y/m:0})`};
 addEventListener('scroll',()=>{if(!tk2){tk2=true;requestAnimationFrame(fx)}},{passive:true});fx();
+
+document.addEventListener('click',e=>{const b=e.target.closest('.ics');if(!b)return;const c=cc.find(x=>x[0]===b.dataset.d);if(!c)return;
+  const d=c[0].replace(/-/g,''),tm=TIMES[c[0]],ttl=T(c[1]),desc=c[2]?T(c[2]):'';
+  const nd=new Date(c[0]+'T12:00:00');nd.setDate(nd.getDate()+1);const d2=`${nd.getFullYear()}${String(nd.getMonth()+1).padStart(2,'0')}${String(nd.getDate()).padStart(2,'0')}`;
+  const e2=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m);
+  const when=tm?`DTSTART;TZID=Europe/Rome:${d}T${tm.replace(':','')}00\r\nDURATION:PT2H`:`DTSTART;VALUE=DATE:${d}\r\nDTEND;VALUE=DATE:${d2}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//niccolomonterizzi.com//IT','BEGIN:VEVENT',`UID:${d}-${Math.random().toString(36).slice(2)}@niccolomonterizzi.com`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,when,`SUMMARY:${e2('Niccolò Monté Rizzi · '+ttl)}`,`LOCATION:${e2(c[3])}`,desc?`DESCRIPTION:${e2(desc)}`:'','URL:https://niccolomonterizzi.com/','END:VEVENT','END:VCALENDAR'].filter(Boolean).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=`concerto-${c[0]}.ics`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+for(const h of document.querySelectorAll('h2.rv'))for(const sp of h.querySelectorAll('span[lang]')){const t=sp.textContent;sp.textContent='';[...t].forEach((ch,i)=>{const x=document.createElement('i');x.style.setProperty('--i',i);x.textContent=ch===' '?'\u00a0':ch;sp.appendChild(x)})}
+for(const b of gs.querySelectorAll('button')){let tt;b.addEventListener('touchstart',()=>{tt=setTimeout(()=>b.classList.add('col'),250)},{passive:true});const off=()=>{clearTimeout(tt);setTimeout(()=>b.classList.remove('col'),900)};b.addEventListener('touchend',off);b.addEventListener('touchcancel',off)}
+const fb=$('fb'),ctc=$('contact');let ctcIn=false;
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{ctcIn=es[0].isIntersecting;fx2()}).observe(ctc);
+const fx2=()=>{const y=scrollY,h=innerHeight;fb.classList.toggle('on',y>h*.8&&!ctcIn);
+  if(anim)for(const im of document.querySelectorAll('.pj[data-open] .ph img')){const r=im.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const o=Math.max(-1,Math.min(1,(r.top+r.height/2-h/2)/h));im.style.objectPosition=`50% ${(50-o*22).toFixed(1)}%`}};
+addEventListener('scroll',()=>requestAnimationFrame(fx2),{passive:true});fx2();
+if(anim&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cur=$('cur');let mx=0,my=0,cx=0,cy=0,run=false;document.documentElement.classList.add('cur');
+  const loop=()=>{cx+=(mx-cx)*.22;cy+=(my-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;if(Math.abs(mx-cx)+Math.abs(my-cy)>.3)requestAnimationFrame(loop);else run=false};
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('a,button,summary,.gs button,input,textarea'));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+  document.addEventListener('mouseleave',()=>cur.classList.remove('on'));}
 }
 </script>
 </body>
