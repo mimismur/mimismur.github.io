@@ -74,7 +74,7 @@ html.cur,html.cur a,html.cur button,html.cur summary{cursor:none}
 </style>
 </head>
 <body>
-<div id="pg"></div><div class="sheet" id="sheet" role="dialog" aria-label="Calendar"><p id="shm"></p><a class="p" id="shg" target="_blank" rel="noopener"></a><button id="shs"></button><button id="shx"></button></div><div id="cur" aria-hidden="true"></div><a class="fb" id="fb" href="#contact">Booking</a><div id="blk"></div>
+<div id="pg"></div><div class="sheet" id="sheet" role="dialog" aria-label="Calendar"><p id="shm"></p><a class="p" id="sho" href="#"></a><button id="shx"></button></div><div id="cur" aria-hidden="true"></div><a class="fb" id="fb" href="#contact">Booking</a><div id="blk"></div>
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:18px max(6vw,20px);padding-top:max(18px,env(safe-area-inset-top,0px));transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
@@ -542,17 +542,13 @@ if(anim&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cur=$('cu
 const inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|Snapchat/i.test(navigator.userAgent);
 const sheet=$('sheet');
 document.addEventListener('click',e=>{const a=e.target.closest('a.ics');if(!a||!inApp)return;e.preventDefault();
-  const d=a.getAttribute('href').match(/(\d{4}-\d{2}-\d{2})/)[1];const c=cc.find(x=>x[0]===d);if(!c)return;
-  const ds=d.replace(/-/g,''),tm=TIMES[d];const nd=new Date(d+'T12:00:00');nd.setDate(nd.getDate()+1);
-  const de=`${nd.getFullYear()}${String(nd.getMonth()+1).padStart(2,'0')}${String(nd.getDate()).padStart(2,'0')}`;
-  let dates;if(tm){const [h,m]=tm.split(':').map(Number);const e2=h+2;dates=`${ds}T${tm.replace(':','')}00/${ds}T${String(e2).padStart(2,'0')}${String(m).padStart(2,'0')}00`}else dates=`${ds}/${de}`;
-  const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Niccolò Monté Rizzi · '+T(c[1]))}&dates=${dates}&ctz=Europe/Rome&location=${encodeURIComponent(c[3])}&details=${encodeURIComponent((c[2]?T(c[2])+'\n':'')+'niccolomonterizzi.com')}`;
-  $('shg').href=g;$('shg').textContent='Google Calendar';
-  const icsUrl='https://niccolomonterizzi.com/'+a.getAttribute('href');$('shs').dataset.u=icsUrl;$('shs').textContent=L==='it'?'Copia link per il calendario iPhone':'Copy link for iPhone calendar';
-  $('shm').textContent=L==='it'?'Il browser di Instagram non apre il calendario. Usa Google Calendar, oppure copia il link e incollalo in Safari (o tocca ⋯ in alto → Apri nel browser esterno).':'Instagram’s browser can’t open the calendar. Use Google Calendar, or copy the link and paste it into Safari (or tap ⋯ at the top → Open in external browser).';
+  const url='https://niccolomonterizzi.com/'+a.getAttribute('href');const isAnd=/Android/i.test(navigator.userAgent);
+  const o=$('sho');o.dataset.u=url;o.textContent=L==='it'?'Apri nel browser':'Open in browser';
+  o.href=isAnd?`intent://${url.replace(/^https:\/\//,'')}#Intent;scheme=https;action=android.intent.action.VIEW;end`:'x-safari-'+url;
+  $('shm').textContent=L==='it'?'Per aggiungere il concerto al calendario serve il browser del telefono.':'To add the concert to your calendar, open it in your phone’s browser.';
   $('shx').textContent=L==='it'?'Annulla':'Cancel';sheet.classList.add('on')});
 $('shx').addEventListener('click',()=>sheet.classList.remove('on'));
-$('shs').addEventListener('click',async()=>{const b=$('shs'),u=b.dataset.u;try{await navigator.clipboard.writeText(u);b.textContent=L==='it'?'Link copiato: incollalo in Safari':'Link copied: paste it into Safari'}catch(e){b.textContent=u}});
+$('sho').addEventListener('click',()=>{if(/Android/i.test(navigator.userAgent))return;setTimeout(()=>{if(document.visibilityState==='visible')$('shm').textContent=L==='it'?'Instagram non permette di aprirlo da qui: tocca ⋯ in alto a destra → Apri nel browser esterno, poi di nuovo + Calendario.':'Instagram doesn’t allow opening it from here: tap ⋯ at the top right → Open in external browser, then + Calendar again.'},900)});
 }
 </script>
 </body>
