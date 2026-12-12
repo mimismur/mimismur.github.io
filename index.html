@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-l="it">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Trombettista e compositore jazz della Svizzera italiana. Concerti, progetti e booking.">
 <meta property="og:image" content="https://niccolomonterizzi.com/studio2.jpg">
 <meta property="og:image:alt" content="Niccolò Monté Rizzi in studio con la tromba">
-<meta property="og:locale" content="it_IT"><meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale" content="en_GB"><meta property="og:locale:alternate" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Niccolò Monté Rizzi – Trombettista jazz">
 <meta name="twitter:image" content="https://niccolomonterizzi.com/studio2.jpg">
@@ -33,7 +33,7 @@ a{color:inherit}img{max-width:100%;display:block}button{font:inherit;color:inher
 .lab{font-size:11px;text-transform:uppercase;letter-spacing:.24em;color:var(--mute);font-weight:400}
 .band{padding:clamp(96px,14vw,200px) max(6vw,20px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-.band h2{font-size:clamp(34px,5vw,64px);letter-spacing:.02em;margin-bottom:clamp(48px,7vw,96px)}
+.band h2{font-size:clamp(28px,4.2vw,52px);letter-spacing:.14em;text-transform:uppercase;margin-bottom:clamp(48px,7vw,96px)}
 .bw{filter:grayscale(1) contrast(1.04)}
 [data-l=it] [lang=en],[data-l=en] [lang=it]{display:none!important}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
@@ -101,7 +101,7 @@ nav .lk a:hover,.lg:hover{opacity:1}
 <style>
 .ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,6vw,96px)}
 .ab h2{margin:0}
-.q{margin:0;font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:200}
+.q{margin:0;font-size:clamp(15px,1.6vw,19px);line-height:1.7;font-weight:300;text-transform:uppercase;letter-spacing:.12em}
 .q cite{display:block;margin-top:20px;font-style:normal}
 .more{margin-top:40px;border-top:1px solid var(--line)}
 .more summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:60px;cursor:pointer}
@@ -372,13 +372,13 @@ footer{padding:40px max(6vw,20px) max(40px,env(safe-area-inset-bottom,0px));disp
 <div class="fa"><button type="submit" class="sb"><span lang="it">Invia</span><span lang="en">Send</span> →</button><span class="fs" id="fs" aria-live="polite"></span></div>
 </form>
 </div></section>
-<footer><span class="lab">© 2026 Niccolò Monté Rizzi</span><button class="lab sil" id="sil"><span lang="it">Il resto è silenzio</span><span lang="en">The rest is silence</span></button></footer>
+<footer><span class="lab">© 2026 Niccolò Monté Rizzi</span></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let L='it';try{L=localStorage.getItem('nmr-lang')||'it'}catch(e){}
+let L='en';try{L=localStorage.getItem('nmr-lang')||'en'}catch(e){}
 const T=v=>typeof v==='string'?v:(v[L]||v.it);
 
 const nw=[
@@ -480,7 +480,6 @@ const hi=$('hi'),ht=$('ht'),pg=$('pg'),hero=document.querySelector('.hero'),dk=$
 const R=(a,b)=>a+Math.random()*(b-a);
 const base=1+R(0,.07);hi.style.objectPosition=`${R(38,62).toFixed(1)}% ${R(20,42).toFixed(1)}%`;dk.style.opacity=R(.74,.84).toFixed(2);
 setTimeout(()=>hero.classList.add('br'),anim?700:0);
-$('sil').addEventListener('click',()=>{const b=$('blk');if(!anim){scrollTo(0,0);return}b.classList.add('on');setTimeout(()=>{scrollTo({top:0,behavior:'instant'});setTimeout(()=>b.classList.remove('on'),900)},3000)});
 const fx=()=>{tk2=false;const y=scrollY,h=innerHeight;
   if(!anim)hi.style.transform=`scale(${base})`;
   if(anim&&y<h*1.2){hi.style.transform=`translateY(${y*.25}px) scale(${base+y/h*.06})`;ht.style.opacity=String(Math.max(0,1-y/(h*.55)))}
