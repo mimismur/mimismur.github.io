@@ -51,7 +51,7 @@ html.t4{color-scheme:dark;--bg:#0e0a07;--ink:#efe4cf;--mute:#9c8d78;--acc:#c9a26
 .t4 body,.t4 body :where(*){font-family:'Bodoni Moda',Didot,'Bodoni 72',Georgia,serif!important;font-style:normal!important}
 .t4 .band{background:linear-gradient(180deg,#0e0a07 0%,#15100b 50%,#0e0a07 100%)}
 .t4 .hero{background:#0e0a07}
-.t4 .hero::after{background:linear-gradient(180deg,rgba(14,10,7,.45) 0,transparent 25%,transparent 50%,rgba(14,10,7,.8) 88%,#0e0a07 100%)}
+.t4 .hero::after{background:radial-gradient(ellipse 80% 90% at 60% 46%,transparent 45%,rgba(14,10,7,.5) 75%,#0e0a07 100%),linear-gradient(180deg,rgba(14,10,7,.45) 0,transparent 25%,transparent 50%,rgba(14,10,7,.8) 88%,#0e0a07 100%)}
 .t4 .bw,.t4 .gs img.bw{filter:grayscale(1) sepia(.28) contrast(1.05) brightness(.96)}
 .t4 .band h2,.t4 .hero h1,.t4 .pn .no,.t4 .ev .d,.t4 .ov a,.t4 .ct a{font-weight:400}
 .t4 .lead,.t4 .more p,.t4 .pc p{color:rgba(239,228,207,.82)}
@@ -139,7 +139,7 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 <style>
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000}
 .hero img{position:absolute;inset:-6% 0 0;width:100%;height:106%;will-change:transform;object-fit:cover;object-position:50% 30%;animation:fadein 2.4s var(--ease) both}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 25%,transparent 50%,rgba(0,0,0,.75) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 90% at 60% 46%,transparent 45%,rgba(0,0,0,.5) 75%,#000 100%),linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 25%,transparent 50%,rgba(0,0,0,.75) 100%)}
 .dk{position:absolute;inset:0;background:#000;opacity:.8;transition:opacity 3.2s cubic-bezier(.4,0,.2,1);pointer-events:none}
 .hero.br .dk{opacity:0!important;transition-duration:3.6s}
 .ht{will-change:opacity;position:absolute;z-index:2;left:max(6vw,20px);right:max(6vw,20px);bottom:max(6vh,32px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
@@ -180,7 +180,7 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 </g></symbol>
 </defs></svg>
 <header class="hero" id="top">
-<img src="studio2.jpg" alt="Niccolò Monté Rizzi in studio con tromba e cuffie" class="bw" id="hi">
+<img src="hero-nmr.jpg" alt="Niccolò Monté Rizzi suona la tromba dal vivo" class="bw" id="hi">
 <div class="dk" id="dk"></div>
 <div class="ht" id="ht">
 <div>
@@ -392,6 +392,26 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 </div></div></div>
 </li>
 
+<li class="pj" data-img="requiem1.jpg">
+<button class="pn" aria-expanded="false"><span class="no">Requiem</span><span class="ty lab" lang="it">Musica e pittura dal vivo</span><span class="ty lab" lang="en">Live music &amp; painting</span><i aria-hidden="true">+</i></button>
+<div class="pb"><div><div class="pc">
+<div class="ph"><img src="requiem1.jpg" alt="Il Siena Jazz Ensemble saluta il pubblico alla fine di Requiem" loading="lazy" class="bw"><img src="requiem2.jpg" alt="Danijel Žeželj dipinge dal vivo durante Requiem" loading="lazy" class="bw" style="object-position:40% 50%"></div>
+<div lang="it">
+<p>Requiem è una performance in cui musica e pittura nascono insieme. Mentre il Siena Jazz Ensemble suona, l’artista croato Danijel Žeželj, illustratore e fumettista, dipinge dal vivo: immagini e suono si rispondono in tempo reale.</p>
+<p>È un lavoro originale in forma aperta, che prende forma dall’interazione tra gli interpreti senza un percorso fissato in anticipo.</p>
+<p>Presentato il 2 maggio 2026 agli Ex Macelli di Montepulciano, su invito della Fondazione Cantiere Internazionale d’Arte.</p>
+<ul class="lu"><li>Danijel Žeželj<span>Pittura dal vivo</span></li><li>Marco Colonna<span>Clarinetto basso</span></li><li>Amelia Giani, Irene Maria Lazzareschi<span>Voce</span></li><li>Agnese Amico<span>Violino</span></li><li>Anna Nicotra<span>Pianoforte</span></li><li>Francesca Naibo, Luca Perciballi<span>Chitarra</span></li><li>Matisse Berg, Pietro Elia Barcellona<span>Contrabbasso</span></li><li>Niccolò Monté Rizzi<span>Tromba</span></li><li>Gabriele Peretti<span>Batteria</span></li></ul>
+</div>
+<div lang="en">
+<p>Requiem is a performance in which music and painting are born together. While the Siena Jazz Ensemble plays, Croatian artist Danijel Žeželj, illustrator and comic artist, paints live: image and sound answer each other in real time.</p>
+<p>It is an original work in open form, shaped by the interaction between the performers rather than by a path set in advance.</p>
+<p>Premiered on 2 May 2026 at the Ex Macelli in Montepulciano, at the invitation of the Fondazione Cantiere Internazionale d’Arte.</p>
+<ul class="lu"><li>Danijel Žeželj<span>Live painting</span></li><li>Marco Colonna<span>Bass clarinet</span></li><li>Amelia Giani, Irene Maria Lazzareschi<span>Voice</span></li><li>Agnese Amico<span>Violin</span></li><li>Anna Nicotra<span>Piano</span></li><li>Francesca Naibo, Luca Perciballi<span>Guitar</span></li><li>Matisse Berg, Pietro Elia Barcellona<span>Double bass</span></li><li>Niccolò Monté Rizzi<span>Trumpet</span></li><li>Gabriele Peretti<span>Drums</span></li></ul>
+</div>
+<a class="go" href="https://www.fondazionecantiere.it/news-2025/danijel-zezelj-e-siena-jazz-ensemble/" target="_blank" rel="noopener">Fondazione Cantiere →</a>
+</div></div></div>
+</li>
+
 <li class="pj" data-img="lvjo2.jpg">
 <button class="pn" aria-expanded="false"><span class="no">LVJO</span><span class="ty lab">Big band</span><i aria-hidden="true">+</i></button>
 <div class="pb"><div><div class="pc">
@@ -503,6 +523,7 @@ const cc=[
 ['2026-11-26','Matteo Maranzana 5tet','','Venice Venice Hotel, Venezia'],
 ['2026-10-04','Randy Weston e Melba Liston. Il jazz ritorna in Africa',{it:'Lezione-concerto con Francesco Martinelli e Tony Cattano',en:'Lecture concert with Francesco Martinelli and Tony Cattano'},'Pisa Jazz, Palazzo Blu'],
 ['2026-05-16','Oscar’s Fables','Jazz Route 26','Correggio Jazz'],
+['2026-05-02','Requiem',{it:'Con Danijel Žeželj e il Siena Jazz Ensemble',en:'With Danijel Žeželj and Siena Jazz Ensemble'},'Ex Macelli, Montepulciano'],
 ['2026-03-11','Argena','','Jazz in Bess, Lugano'],
 ['2025-10-30','LVJO · Lugano Jazz Orchestra','','Jazz in Bess, Lugano']
 ];
@@ -584,7 +605,7 @@ for(const el of document.querySelectorAll('.pj,.ct li'))el.classList.add('rl');
 watch('.rv,.rl');
 const hi=$('hi'),ht=$('ht'),pg=$('pg'),hero=document.querySelector('.hero'),dk=$('dk');let tk2=false;
 const R=(a,b)=>a+Math.random()*(b-a);
-const base=1+R(0,.07);hi.style.objectPosition=`${R(38,62).toFixed(1)}% ${R(20,42).toFixed(1)}%`;dk.style.opacity=R(.74,.84).toFixed(2);
+const base=1+R(0,.07);hi.style.objectPosition='60% 46%';dk.style.opacity=R(.74,.84).toFixed(2);
 setTimeout(()=>hero.classList.add('br'),anim?700:0);
 const fx=()=>{tk2=false;const y=scrollY,h=innerHeight;
   if(!anim)hi.style.transform=`scale(${base})`;
