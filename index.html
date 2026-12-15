@@ -180,7 +180,7 @@ nav .lk a,.lg,.ov a,.nws a,.pn .no,.ev li,.more summary,.go{transition:color .35
 </g></symbol>
 </defs></svg>
 <header class="hero" id="top">
-<img src="hero-nmr.jpg" alt="Niccolò Monté Rizzi suona la tromba dal vivo" class="bw" id="hi">
+<img src="hero-tromba.jpg" alt="Niccolò Monté Rizzi suona la tromba dal vivo" class="bw" id="hi">
 <div class="dk" id="dk"></div>
 <div class="ht" id="ht">
 <div>
@@ -605,7 +605,7 @@ for(const el of document.querySelectorAll('.pj,.ct li'))el.classList.add('rl');
 watch('.rv,.rl');
 const hi=$('hi'),ht=$('ht'),pg=$('pg'),hero=document.querySelector('.hero'),dk=$('dk');let tk2=false;
 const R=(a,b)=>a+Math.random()*(b-a);
-const base=1+R(0,.07);hi.style.objectPosition='60% 46%';dk.style.opacity=R(.74,.84).toFixed(2);
+const base=1+R(0,.07);hi.style.objectPosition=innerWidth<700?'64% 45%':'50% 45%';dk.style.opacity=R(.74,.84).toFixed(2);
 setTimeout(()=>hero.classList.add('br'),anim?700:0);
 const fx=()=>{tk2=false;const y=scrollY,h=innerHeight;
   if(!anim)hi.style.transform=`scale(${base})`;
